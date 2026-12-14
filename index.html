@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>포트폴리오 | 설비기술실 스마트제어정비팀</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f5f7fa; --surface:#ffffff; --ink:#0f1a2a; --ink-2:#4a5668; --ink-3:#8a95a5;
+    --line:#e3e8ef; --navy:#0e2239; --navy-2:#16324f; --accent:#ff6a1a; --accent-soft:#fff1e8;
+    --blue:#2f6fed; --blue-soft:#eaf1ff; --radius:16px; --shadow:0 1px 2px rgba(15,26,42,.04),0 8px 24px rgba(15,26,42,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;height:64px;display:flex;align-items:center;
+    background:rgba(14,34,57,.0);transition:background .2s,box-shadow .2s}
+  .nav.scrolled{background:rgba(14,34,57,.92);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.15)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;letter-spacing:-.01em}
+  .logo-mark{width:30px;height:30px;border-radius:8px;background:var(--accent);display:grid;place-items:center;font-size:14px;font-weight:800}
+  .nav-links{display:flex;gap:4px}
+  .nav-links a{color:rgba(255,255,255,.78);font-size:14px;font-weight:500;padding:8px 14px;border-radius:8px;transition:background .12s,color .12s}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .nav-links a:active{transform:scale(.96)}
+  .menu-btn{display:none;background:none;border:0;color:#fff;width:40px;height:40px;border-radius:8px;cursor:pointer}
+  .menu-btn:active{background:rgba(255,255,255,.12)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:140px 0 120px}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:40px 40px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)}
+  .hero::after{content:"";position:absolute;right:-120px;top:-80px;width:460px;height:460px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,106,26,.35),transparent 65%);filter:blur(10px)}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#ffd2b8;
+    background:rgba(255,106,26,.14);border:1px solid rgba(255,106,26,.35);padding:6px 12px;border-radius:999px}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,106,26,.25);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,106,26,0)}}
+  .hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.2;letter-spacing:-.03em;font-weight:800;margin:20px 0 16px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{font-size:clamp(15px,1.8vw,18px);color:rgba(255,255,255,.72);max-width:560px}
+  .hero-cta{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap}
+  .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;
+    padding:13px 22px;border-radius:10px;border:0;cursor:pointer;transition:transform .08s ease,box-shadow .15s,background .15s;-webkit-tap-highlight-color:transparent}
+  .btn:active{transform:scale(.96)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(255,106,26,.35)}
+  .btn-primary:hover{background:#ff7d36}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+
+  .id-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px;backdrop-filter:blur(6px)}
+  .id-top{display:flex;align-items:center;gap:16px;padding-bottom:20px;border-bottom:1px dashed rgba(255,255,255,.15)}
+  .avatar{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#ffb347);display:grid;place-items:center;font-size:26px;font-weight:800}
+  .id-top strong{display:block;font-size:20px}
+  .id-top span{font-size:13px;color:rgba(255,255,255,.6)}
+  .id-rows{display:grid;gap:14px;padding-top:20px}
+  .id-row{display:flex;justify-content:space-between;gap:16px;font-size:14px}
+  .id-row dt{color:rgba(255,255,255,.55)}
+  .id-row dd{text-align:right;font-weight:600}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:96px 0}
+  .sec-head{margin-bottom:40px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .sec-head h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.025em;margin-top:8px;line-height:1.3}
+  .sec-head p{color:var(--ink-2);margin-top:10px;max-width:640px}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .about-text p{color:var(--ink-2);font-size:16px}
+  .about-text p+p{margin-top:14px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .12s,border-color .12s}
+  .stat:hover{transform:translateY(-2px);border-color:#cfd7e3}
+  .stat b{display:block;font-size:30px;letter-spacing:-.03em;color:var(--navy)}
+  .stat span{font-size:13px;color:var(--ink-3)}
+
+  /* role */
+  .role-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .role{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;cursor:pointer;
+    transition:transform .1s,box-shadow .15s,border-color .15s;-webkit-tap-highlight-color:transparent;user-select:none}
+  .role:hover{box-shadow:var(--shadow);border-color:#cfd7e3}
+  .role:active{transform:scale(.97)}
+  .role.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+  .role-ic{width:44px;height:44px;border-radius:12px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;margin-bottom:16px}
+  .role h3{font-size:18px;letter-spacing:-.01em}
+  .role .tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:3px 8px;border-radius:6px}
+  .role p{font-size:14px;color:var(--ink-2);margin-top:10px;max-height:0;overflow:hidden;opacity:0;transition:max-height .2s,opacity .15s}
+  .role.on p{max-height:120px;opacity:1}
+
+  /* timeline */
+  .tl{position:relative;display:grid;gap:16px}
+  .tl::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--line))}
+  .tl-item{position:relative;display:grid;grid-template-columns:48px 1fr;gap:20px;align-items:start}
+  .tl-num{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);
+    display:grid;place-items:center;font-weight:800;color:var(--accent)}
+  .tl-body{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);transition:transform .12s}
+  .tl-body:hover{transform:translateX(4px)}
+  .tl-body .line{font-size:13px;font-weight:700;color:var(--accent)}
+  .tl-body h3{font-size:18px;margin:4px 0 12px;letter-spacing:-.01em}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:13px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+
+  /* works */
+  .works{background:var(--navy);color:#fff}
+  .works .sec-head p{color:rgba(255,255,255,.65)}
+  .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .work{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:260px;padding:28px;border-radius:20px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    transition:transform .08s ease,background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+  .work:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.25)}
+  .work:active{transform:scale(.97)}
+  .work .no{font-size:72px;font-weight:800;line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35);transition:color .15s}
+  .work:hover .no{color:rgba(255,255,255,.12)}
+  .work .kind{margin-top:auto;font-size:13px;font-weight:600;color:rgba(255,255,255,.55)}
+  .work h3{font-size:22px;letter-spacing:-.02em;margin-top:4px}
+  .work .go{position:absolute;right:24px;bottom:28px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;transition:transform .15s,background .15s}
+  .work:hover .go{transform:rotate(-45deg)}
+  .work.final{background:linear-gradient(150deg,var(--accent),#e04e00);border-color:transparent}
+  .work.final .no{-webkit-text-stroke-color:rgba(255,255,255,.6)}
+  .work.final .kind{color:rgba(255,255,255,.8)}
+  .work.final .go{color:var(--accent)}
+
+  /* ripple */
+  .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);pointer-events:none;animation:rip .5s ease-out forwards}
+  .role .ripple{background:rgba(47,111,237,.18)}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+
+  footer{background:#0a1a2c;color:rgba(255,255,255,.5);font-size:13px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:960px){
+    .hero .wrap,.about-grid{grid-template-columns:1fr}
+    .role-grid{grid-template-columns:repeat(2,1fr)}
+    .work-grid{grid-template-columns:1fr}
+    .work{min-height:180px}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 18px}
+    .menu-btn{display:grid;place-items:center}
+    .nav-links{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:rgba(14,34,57,.98);padding:8px 12px 16px;
+      transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+    .nav-links.open{opacity:1;transform:none;pointer-events:auto}
+    .nav-links a{padding:14px 12px;font-size:16px}
+    .hero{padding:112px 0 72px}
+    section{padding:64px 0}
+    .role-grid{grid-template-columns:1fr}
+    .role p{max-height:none;opacity:1}
+    .tl::before{left:19px}
+    .tl-item{grid-template-columns:40px 1fr;gap:14px}
+    .tl-num{width:40px;height:40px;font-size:14px}
+    .work .no{font-size:56px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="logo-mark">L2</span><span>Portfolio</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">소개</a>
+      <a href="#role">담당 업무</a>
+      <a href="#career">주요 경력</a>
+      <a href="#works">결과물</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="badge"><span class="dot"></span>설비기술실 · 스마트제어정비팀</span>
+      <!-- ✏️ 이름은 아래 NAME 값 한 곳만 바꾸면 페이지 전체에 반영됩니다 (스크립트 상단) -->
+      <h1>현장의 데이터를<br><em>안정적으로</em> 잇는<br>Level2 엔지니어 <span data-name></span></h1>
+      <p class="lead">열연·철근·제강 공정의 Level2 시스템을 운영하고, 노후 인프라 개선과 보안 강화를 통해 멈추지 않는 생산 환경을 만듭니다.</p>
+      <div class="hero-cta">
+        <a href="#works" class="btn btn-primary">결과물 보기
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#career" class="btn btn-ghost">주요 경력</a>
+      </div>
+    </div>
+
+    <div class="id-card reveal">
+      <div class="id-top">
+        <div class="avatar" data-initial>홍</div>
+        <div><strong data-name></strong><span>Smart Control Maintenance</span></div>
+      </div>
+      <dl class="id-rows">
+        <div class="id-row"><dt>소속</dt><dd>설비기술실<br>스마트제어정비팀</dd></div>
+        <div class="id-row"><dt>담당</dt><dd>1·2열연 / 철근 / 저탄소제강</dd></div>
+        <div class="id-row"><dt>영역</dt><dd>Level2 시스템</dd></div>
+        <div class="id-row"><dt>키워드</dt><dd>망분리 · 가상화 · 신예화</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">About</div>
+      <h2>자기소개</h2>
+    </div>
+    <div class="about-grid">
+      <div class="card about-text reveal">
+        <p>안녕하세요. 설비기술실 스마트제어정비팀에서 <strong>1·2열연, 철근, 저탄소제강 공정의 Level2 시스템</strong>을 담당하고 있습니다.</p>
+        <p>Level2는 생산 계획과 현장 설비(Level1)를 잇는 핵심 계층입니다. 서버·네트워크·HMI Client가 한순간도 멈추지 않도록 운영하고, 노후 설비 교체와 가상화, 망분리 같은 개선 과제를 통해 더 안전하고 유지보수하기 쉬운 환경을 만들어 왔습니다.</p>
+        <p>최근에는 바이브코딩으로 현업에 필요한 도구를 직접 만들며 업무 효율을 높이는 방법을 익히고 있습니다.</p>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><b data-count="4">0</b><span>담당 공정 라인</span></div>
+        <div class="stat"><b data-count="4">0</b><span>주요 개선 프로젝트</span></div>
+        <div class="stat"><b>L2</b><span>담당 시스템 계층</span></div>
+        <div class="stat"><b data-count="3">0</b><span>바이브코딩 결과물</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROLE ============ -->
+<section id="role" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Responsibilities</div>
+      <h2>담당 업무</h2>
+      <p>카드를 눌러 세부 내용을 확인하세요.</p>
+    </div>
+    <div class="role-grid">
+      <div class="role reveal" tabindex="0">
+        <div class="role-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8V5M17 8V5M7 19v-3M17 19v-3"/></svg></div>
+        <h3>1열연</h3><span class="tag">Level2</span>
+        <p>압연·가열로 Level2 운영, 노후 Client 교체 및 그룹사 표준 백신 적용</p>
+      </div>
+      <div class="role reveal" tabindex="0">
+        <div class="role-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+        <h3>2열연</h3><span class="tag">Level2</span>
+        <p>정정 라인 Level2 운영, 서버 가상화를 통한 인프라 통합</p>
+      </div>
+      <div class="role reveal" tabindex="0">
+        <div class="role-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20 19 4M9 20 21 8M3 14 15 2"/></svg></div>
+        <h3>철근</h3><span class="tag">Level2</span>
+        <p>철근 압연·제강 Level2 운영, 네트워크 망분리 및 노후 서버·HMI 신예화</p>
+      </div>
+      <div class="role reveal" tabindex="0">
+        <div class="role-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-6 5-10Z"/><path d="M12 18a2 2 0 0 1-2-2"/></svg></div>
+        <h3>저탄소제강</h3><span class="tag">Level2</span>
+        <p>저탄소제강 공정 Level2 시스템 운영 및 유지보수</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAREER ============ -->
+<section id="career">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Career</div>
+      <h2>주요 경력</h2>
+      <p>안정성·보안·유지보수성을 높인 Level2 인프라 개선 프로젝트</p>
+    </div>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="tl-num">01</div>
+        <div class="tl-body">
+          <div class="line">철근</div>
+          <h3>철근 L2 네트워크 개선 (망분리)</h3>
+          <div class="chips"><span class="chip">망분리</span><span class="chip">네트워크 보안</span><span class="chip">L2 인프라</span></div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-num">02</div>
+        <div class="tl-body">
+          <div class="line">1열연</div>
+          <h3>압연·가열로 노후 Client 교체 및 그룹사 표준 백신 적용</h3>
+          <div class="chips"><span class="chip">노후 교체</span><span class="chip">압연</span><span class="chip">가열로</span><span class="chip">표준 백신</span></div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-num">03</div>
+        <div class="tl-body">
+          <div class="line">2열연</div>
+          <h3>정정 L2 가상화</h3>
+          <div class="chips"><span class="chip">서버 가상화</span><span class="chip">정정 라인</span><span class="chip">인프라 통합</span></div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-num">04</div>
+        <div class="tl-body">
+          <div class="line">철근제강</div>
+          <h3>L2 노후 서버 및 HMI Client 신예화</h3>
+          <div class="chips"><span class="chip">서버 신예화</span><span class="chip">HMI Client</span><span class="chip">제강</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKS ============ -->
+<section id="works" class="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Works</div>
+      <h2>바이브코딩 결과물</h2>
+      <p>번호를 눌러 각 결과물 페이지로 이동합니다.</p>
+    </div>
+    <div class="work-grid">
+      <a href="1.html" class="work reveal">
+        <span class="no">1</span>
+        <span class="kind">Vibe Coding</span>
+        <h3>바이브코딩 결과물 1</h3>
+        <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="2.html" class="work reveal">
+        <span class="no">2</span>
+        <span class="kind">Vibe Coding</span>
+        <h3>바이브코딩 결과물 2</h3>
+        <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="3.html" class="work final reveal">
+        <span class="no">3</span>
+        <span class="kind">Final Project</span>
+        <h3>최종 프로젝트</h3>
+        <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 <span data-name></span> · 설비기술실 스마트제어정비팀</span>
+    <a href="#top">맨 위로 ↑</a>
+  </div>
+</footer>
+
+<script>
+  /* ✏️ 이름을 여기서 바꾸세요 */
+  const NAME = "홍길동";
+
+  document.querySelectorAll("[data-name]").forEach(el => el.textContent = NAME);
+  document.querySelectorAll("[data-initial]").forEach(el => el.textContent = NAME.charAt(0));
+
+  // 네비게이션 배경
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 20);
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+
+  // 모바일 메뉴
+  const menuBtn = document.getElementById("menuBtn"), navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+  // 클릭 즉시 반응: 리플 효과 (pointerdown 시점에 바로 표시)
+  document.querySelectorAll(".btn, .work, .role").forEach(el => {
+    el.addEventListener("pointerdown", e => {
+      const r = el.getBoundingClientRect(), size = Math.max(r.width, r.height);
+      const s = document.createElement("span");
+      s.className = "ripple";
+      s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size/2}px;top:${e.clientY - r.top - size/2}px`;
+      el.appendChild(s);
+      s.addEventListener("animationend", () => s.remove());
+    });
+  });
+
+  // 담당 업무 카드 토글
+  document.querySelectorAll(".role").forEach(card => {
+    const toggle = () => card.classList.toggle("on");
+    card.addEventListener("click", toggle);
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  });
+
+  // 스크롤 등장 애니메이션 + 숫자 카운트
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(n => {
+        const end = +n.dataset.count; let v = 0;
+        const t = setInterval(() => { n.textContent = ++v; if (v >= end) clearInterval(t); }, 120);
+      });
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
